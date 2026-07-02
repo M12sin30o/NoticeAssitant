@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer base {
+  body {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .card-paper {
+    @apply bg-white rounded-2xl shadow-sm border border-cream-200/50;
+  }
+
+  .btn-bupt {
+    @apply bg-bupt-red text-white font-medium rounded-xl
+           active:bg-bupt-red-dark transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-bupt-outline {
+    @apply border-2 border-bupt-red text-bupt-red font-medium rounded-xl
+           active:bg-bupt-red active:text-white transition-all duration-150;
+  }
+
+  .nav-icon {
+    @apply w-6 h-6 stroke-current fill-none stroke-2;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1c9b8; border-radius: 2px; }
+
+/* 加载动画 */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+/* 弹窗动画 */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* 正文内容排版 */
+.notice-body p { margin-bottom: 1em; line-height: 1.8; }
+.notice-body div { margin-bottom: 0.5em; }
+.notice-body br + br { display: none; }  /* 防止连续空行 */
+.notice-body table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 14px; }
+.notice-body td, .notice-body th { border: 1px solid #e0d8c0; padding: 8px 12px; text-align: left; vertical-align: top; }
+.notice-body th { background: #fdf6ea; font-weight: 700; }
+.notice-body ul, .notice-body ol { padding-left: 1.5em; margin: 0.75em 0; }
+.notice-body li { margin-bottom: 0.35em; line-height: 1.7; }
+.notice-body a { color: #A3262A; text-decoration: underline; }
+.notice-body strong, .notice-body b { font-weight: 700; }
+.notice-body h1, .notice-body h2 { font-size: 1.1em; font-weight: 700; margin: 1.2em 0 0.6em; }
+.notice-body h3, .notice-body h4, .notice-body h5 { font-size: 1em; font-weight: 700; margin: 1em 0 0.5em; }
+.notice-body img { max-width: 100%; height: auto; border-radius: 8px; }
+.notice-body blockquote { border-left: 3px solid #A3262A; padding-left: 1em; margin: 0.75em 0; color: #666; }
+.notice-body hr { border: none; border-top: 1px solid #e0d8c0; margin: 1em 0; }

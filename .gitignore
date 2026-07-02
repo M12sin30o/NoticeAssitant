@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+data/
+node_modules/
+frontend/dist/
+login_error.html
+login_page.html
+login_stuck.html
+notice_list.html
+node_modules
+out/
+.history/

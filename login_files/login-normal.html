@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)https://auth.bupt.edu.cn/authserver/cas/login-normal.html -->
+<html lang="en" data-immersive-translate-page-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	
+	<title i18n="systemname">统一身份认证</title>
+	<link rel="stylesheet" href="./index-normal.css">
+	<link rel="stylesheet" href="./login.css">
+	<style>
+		li {
+			background-position: center;
+			background-repeat: no-repeat;
+			background-size: cover;
+		}
+	</style>
+<style data-id="immersive-translate-input-injected-css"></style></head>
+
+<body style="background-color: grey;"> 
+	<div class="banner auto" id="banner">
+		<ul><li style="background-image:url(/banner/5e8d3125-a047-483f-b0e7-99772421341a)"></li></ul>
+		<ol><li class="active"></li></ol>
+	</div>
+
+	<div class="header auto">
+		<div class="logo fl">
+			<img src="./logo-full.png" alt=""><span i18n="systemname">统一身份认证</span>
+		</div>
+		<!-- <div class="lan fr" i18n="language">
+			<a href="javascript:changeLan('en');" id="lanBtnEn">EN</a>
+			<a href="javascript:changeLan('zh_cn');" id="lanBtnCn">中文</a>
+		</div> -->
+	</div>
+	<div class="sidebar auto">
+		<div class="sidebar-con auto">
+
+			<div class="content auto">
+				<div class="content-title auto" id="content-title">
+					<a href="javascript:;" class="active" i18n="login.type.qrcode">扫码登录</a>
+					<a href="javascript:;" i18n="login.type.password">密码登录</a>
+					<a href="javascript:;" i18n="login.type.carsi" style="display: none;">CARSI登录</a>
+					<!--<a href="javascript:;" i18n="login.type.sms">短信登录</a>-->
+				</div>
+				<div class="title auto">
+					<!-- <span id="systemdesc">个人中心</span> -->
+					<!-- <p id="systemdesc"></p> -->
+				</div>
+				<div class="content-con auto" id="content-con">
+					<div class="content-con-box auto">
+						<div class="qrcode auto" id="codeQR_PIC" title="https://app.bupt.edu.cn/site/smlogin/index?ticket=aefcd23161734bc5a89ff56899dc6a4a"><canvas width="200" height="200" style="display: none;"></canvas><img alt="Scan me!" src="data:image/png;base64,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" style="display: block;"></div>
+						<div class="qrcode auto" id="qrRefresh" style="display: none;">
+							<img src="./bg.png" alt="">
+							<div class="refresh auto">
+								<p i18n="login.form.qrcode.tips">二维码已失效</p>
+								<input type="button" class="refresh-btn default-bgcolor" onclick="initQR()" value="请点击刷新" i18n="login.form.btn.refresh">
+							</div>
+						</div>
+						<div class="qrcode-tips auto">
+							<span i18n="login.form.qrcode.text1">请使用微信扫描二维码登录</span>
+							<span i18n="login.form.qrcode.text2">“统一认证”</span>
+						</div>
+						<!--div class="tips auto">
+							<b i18n="tips.title">温馨提示：</b><br>
+							<span i18n="tips.text">扫码登录前请先完成注册</span>
+							<br/>
+						</div-->
+					</div>
+					<div class="content-con-box auto" style="display: none">
+						<div class="item auto">
+							<div class="item-box auto">
+								<input type="text" placeholder="请输入学工号" i18n="login.form.schoolid.placeholder" id="username">
+							</div>
+						</div>
+						<div class="item-validate auto"></div>
+						<div class="item auto">
+							<div class="item-box auto">
+								<input type="password" placeholder="请输入密码" i18n="login.form.password.placeholder" id="password">
+							</div>
+						</div>
+						<div class="item-validate auto" style="display: none;"></div>
+						<div class="item item-code auto" style="display: none;" id="captcha">
+							<div class="item-box auto">
+								<input type="text" placeholder="请输入图形验证码" i18n="login.form.captcha.placeholder" id="cptValue">
+							</div>
+							<img src="https://auth.bupt.edu.cn/authserver/cas/login-normal.html" class="code" alt="" onclick="refreshCaptcha()">
+						</div>
+						<div class="item-validate auto" id="errorMessage"></div>
+						<div class="item auto">
+							<input type="button" class="submit-btn default-bgcolor" value="账号登录" i18n="login.form.btn.login" onclick="loginPassword()">
+						</div>
+						<div class="links auto">
+                                                        <a href="http://uc.bupt.edu.cn/#/register" target="_blank" class="fl default-color" i18n="link.signin2">立即激活</a>
+							<a href="http://uc.bupt.edu.cn/#/reset" target="_blank" class="fl m-l-10"><span i18n="link.signin1">　</span><span class="default-color" i18n="link.forgetpass">重置密码</span></a>
+							<a href="javascript:;" class="fr default-color helplink" i18n="link.signin3">帮助中心</a>
+						</div>
+						<!--div class="tips auto">
+							<br/><br/>
+						</div-->
+					</div>
+					<div class="content-con-box auto" style="display: none;">
+						
+						<div class="item auto" style="margin: 20px 0;text-align: center;">
+							<img src="./carsi.png" class="carsi-logo" alt="">
+							<p class="carsi-text" i18n="login.carsi.text">登录 CARSI 联盟</p>
+							<input type="button" class="submit-btn default-bgcolor" value="登录" i18n="login.form.btn.shortlogin" onclick="carsiLogin()">
+						</div>
+
+					</div>
+					<div class="content-con-box auto" style="display: none;">
+						<div class="item auto">
+							<div class="item-box auto">
+								<input type="text" placeholder="学工号" i18n="login.form.code.mobile" id="unSmsToken">
+							</div>
+						</div>
+						<div class="item-validate auto"></div>
+						<div class="item auto">
+							<div class="item-box auto">
+								<input type="text" placeholder="请输入短信验证码" i18n="login.form.code.placeholder" id="pwSmsToken">
+								<input type="button" value="获取验证码" i18n="login.form.code.get" class="default-border-1px default-color" id="code-btn" onclick="sendToken()">
+							</div>
+						</div>
+						<div class="item-validate auto" style="display: none;"></div>
+						<div class="item item-code auto" style="display: none;" id="captchaST">
+							<div class="item-box auto">
+								<input type="text" placeholder="请输入图形验证码" i18n="login.form.captcha.placeholder" id="cptSmsToken">
+							</div>
+							<img src="https://auth.bupt.edu.cn/authserver/cas/login-normal.html" class="code" alt="" onclick="refreshCaptcha()">
+						</div>
+						<div class="item-validate auto" id="errSmsToken"></div>
+						<div class="item auto">
+							<input type="button" class="submit-btn default-bgcolor" value="登录" i18n="login.form.btn.shortlogin" onclick="loginSmsToken()">
+						</div>
+						<div class="links auto">
+							<a href="http://uc.bupt.edu.cn/#/reset" target="_blank" class="fl default-color" i18n="link.forgetpass">重置密码</a>
+							<a href="http://uc.bupt.edu.cn/#/register" target="_blank" class="fl m-l-10"><span i18n="link.signin1">　</span><span class="default-color" i18n="link.signin2">立即激活</span></a>
+							<a href="javascript:;" class="fr default-color helplink" i18n="link.signin3">帮助中心</a>
+						</div>
+						<!--div class="tips auto">
+							<b i18n="tips.title">温馨提示：</b><br>
+							<span i18n="tips.text">扫码登录前请先完成注册</span>
+							<br/><br/>
+						</div-->
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div class="footer auto">
+		<ul>
+			<li i18n="copyright.tip" class="fl"></li>
+			<li i18n="copyright.icp" class="fm">版权所有 © 北京邮电大学　地址：北京市西土城路10号　邮编：100876　京ICP备05064445号　京公网安备110402430070</li>
+			<!-- <li i18n="copyright.support"></li> -->
+			<li i18n="copyright.browser" class="fr"></li>
+		</ul>
+	</div>
+
+	<div class="helpbox auto">
+		<div class="helpboxcon auto">
+			<div class="helpbox-title auto">
+				<span i18n="help.title">帮助中心</span>
+				<a href="javascript:;" class="default-color help-close">X</a>
+			</div>
+			<div class="helpbox-con auto">
+				<ul>
+					<li i18n="tips.text1">1. 用户名为“职工号／学号”。若忘记密码或提示密码错误，请点击“<a href="https://uc.bupt.edu.cn/#/reset/index" target="_blank" class="default-color">重置密码</a>”</li>
+					<li i18n="tips.text2">2. “职工号／学号”见北邮通校园卡卡面</li>
+					<li i18n="tips.text3">3. 建议浏览器：谷歌，IE(8.0+)</li>
+					<li i18n="tips.text4">4. 扫码登录前请先注册 “北京邮电大学”</li>
+					<li i18n="tips.text5">5. 账号密码双因子登录方法请查看：<a href="https://auth.bupt.edu.cn/authserver/cas/omg/%E5%8F%8C%E5%9B%A0%E5%AD%90%E8%AE%A4%E8%AF%81%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.pdf" target="_blank" class="default-color">双因子认证操作手册</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+
+	<script type="text/javascript" src="./jquery.min(1).js.下载"></script>
+	<script type="text/javascript" src="./jquery.i18n.js.下载"></script>
+	<script type="text/javascript" src="./zh_cn.js.下载"></script>
+	<script type="text/javascript" src="./en.js.下载"></script>
+	<script type="text/javascript" src="./wwLogin.js.下载"></script>
+	<script src="./qrcode.js.下载"></script>
+	<script src="./mxsocket.js.下载"></script>
+	<script type="text/javascript">
+		var config = parent.getPageConfig ? parent.getPageConfig() : {
+			locale: 'zh_cn',
+			error: '用户名或密码错误。',
+			error1: '用户名或验证码错误。',
+			captcha: 123,
+			service: {
+				name: 'test'
+			}
+		};
+		if (parent) {
+			parent.document.title = window.messages[config.locale]['systemname']
+		}
+
+		function getURLParameter(name) {
+			// 获取当前页面URL
+			//var url = window.top.location.href;
+			var url = window.parent.location.href;
+			// IE7不支持new URL()，因此我们使用正则表达式来解析参数
+			name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+			var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+			var results = regex.exec(url);
+			
+			// 如果找到匹配项，则返回参数值，否则返回空字符串
+			return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+		}
+		var paramsService = getURLParameter('service');
+		console.log('paramsService', paramsService)
+		var hasService = false
+		if (paramsService.indexOf('llm.bupt.edu.cn') > -1) {
+			$('#content-title a').show()
+
+			$('#content-title a').css({
+				'width': '33.33%'
+			})
+
+			window.onload = function () {
+				$('#content-title a').eq(0).click()
+			}
+			
+		} else {
+			if (localStorage.loginType !== undefined) {
+				$('#content-title a').eq(localStorage.loginType).click()
+			}
+		}
+		function carsiLogin () {
+			window.top.open('https://auth.bupt.edu.cn/authserver/clientredirect?client_name=carsi&service=' + paramsService, '_self')
+		}
+
+		// 帮助中心
+		$('.helplink').click(function () {
+			$('.helpbox').show()
+		})
+		$('.help-close').click(function () {
+			$('.helpbox').hide()
+		})
+
+		// 更新页面文本
+		var curMessages = window.messages[config.locale];
+		$.i18n(curMessages);
+		if (config.service) {
+			$('#systemdesc').text(config.service.name);
+		} else {
+			$('#systemdesc').text("个人中心");
+		}
+		if (config.error) {
+			if (localStorage.loginType == 2) $('#errSmsToken').text(curMessages['login.form.code.error']);
+			else $('#errorMessage').text(config.error);
+		}
+
+		//切换语言
+		function changeLan(type) {
+			if (type === 'en') {
+				parent.setLanguage('en')
+				document.getElementById('lanBtnEn').style.display = "none";
+				document.getElementById('lanBtnCn').style.display = "block";
+			} else {
+				parent.setLanguage('zh_cn')
+				document.getElementById('lanBtnEn').style.display = "block";
+				document.getElementById('lanBtnCn').style.display = "none";
+			}
+		}
+
+		// 验证码相关
+		function refreshCaptcha() {
+			$("#captcha > img").attr('src', '/authserver/captcha?captchaId=' + config.captcha.id);
+			$("#captchaST > img").attr('src', '/authserver/captcha?captchaId=' + config.captcha.id);
+		}
+		if (config.captcha) {
+			$("#captcha").prev().show();
+			$("#captcha").show();
+			$("#captchaST").prev().show();
+			$("#captchaST").show();
+			refreshCaptcha();
+		}
+
+		var tokenTTL, tokenTTLCounter;
+		function updateTTL() {
+			if (tokenTTL >= 0) {
+				tokenTTL--;
+				$("#code-btn").val('(' + tokenTTL + ')')
+				$("#code-btn").attr("disabled", true)
+			} else {
+				clearInterval(tokenTTLCounter);
+				localStorage.smsTime = null
+				$("#code-btn").attr("disabled", false)
+				$("#code-btn").val(window.messages[config.locale]['login.form.code.get']);
+			}
+		}
+		if (localStorage.username && localStorage.smsTime && localStorage.smsTime > 0) {
+			$("#unSmsToken").val(localStorage.username)
+			localStorage.username = null
+
+			var time = localStorage.smsTime - new Date().getTime()
+			if (time > 0) {
+				tokenTTL = Math.ceil(time / 1000)
+				$("#code-btn").val('(' + tokenTTL + ')')
+				$("#code-btn").attr("disabled", true)
+				tokenTTLCounter = setInterval(updateTTL, 1000)
+			}
+			localStorage.smsTime = null
+		}
+
+		function sendToken() {
+			$("#code-btn").attr("disabled", true);
+			$("#errSmsToken").text('');
+			var username = $("#unSmsToken").val();
+			if (username && username.trim()) {
+				$("#code-btn").prop('href', 'javascript:')
+				$.ajax({
+					url: '/authserver/token',
+					type: 'post',
+					data: JSON.stringify({ username: username.trim() }),
+					contentType: 'application/json; charset=utf-8',
+					success: function (res) {
+						var response = JSON.parse(res);
+						if (response.status === 'success') {
+							tokenTTL = response.expire_in
+							localStorage.smsTime = new Date().getTime() + tokenTTL * 1000
+							tokenTTLCounter = setInterval(updateTTL, 1000);
+						} else if (response.message === 'send error') {
+							$("#errSmsToken").text(window.messages[config.locale]['login.form.code.errorsend']);
+							$("#code-btn").attr("disabled", true)
+						} else if (response.message === 'not found') {
+							$("#errSmsToken").text(window.messages[config.locale]['login.form.code.notfound']);
+							$("#code-btn").attr("disabled", false)
+						} else if (response.message === 'reach threshold') {
+							$("#errSmsToken").text(window.messages[config.locale]['login.form.code.threshold']);
+							$("#code-btn").attr("disabled", false)
+						}
+					},
+					error: function () {
+						$("#errSmsToken").text(window.messages[config.locale]['login.form.code.errorsend']);
+						$("#code-btn").attr("disabled", false)
+					}
+				});
+			} else {
+				$("#code-btn").attr("disabled", false)
+			}
+		}
+
+		// 登录
+		function loginPassword() {
+			var username = $("#username").val();
+			var password = $("#password").val();
+			localStorage.loginTypeUsername = 'password'
+			if (config.captcha) {
+				var captcha = $("#cptValue").val();
+				// console.log(username, password, captcha)
+				if (username && password && captcha && username.trim() && password.trim() && captcha.trim()) {
+					parent.doLogin(username.trim(), password.trim(), 'username_password', captcha.trim().toLocaleLowerCase());
+				}
+			} else {
+				// console.log(username, password)
+				if (username && password && username.trim() && password.trim()) {
+					parent.doLogin(username.trim(), password.trim(), 'username_password');
+				}
+			}
+		}
+		function loginSmsToken() {
+			var username = $("#unSmsToken").val();
+			var password = $("#pwSmsToken").val();
+			localStorage.loginTypeUsername = 'smsToken'
+			localStorage.username = username
+			if (config.captcha) {
+				var captcha = $("#cptSmsToken").val();
+				if (username && password && captcha && username.trim() && password.trim() && captcha.trim()) {
+					parent.doLogin(username.trim(), password.trim(), 'username_smstoken', captcha.trim().toLocaleLowerCase());
+				}
+			} else {
+				if (username && password && username.trim() && password.trim()) {
+					parent.doLogin(username.trim(), password.trim(), 'username_smstoken');
+				}
+			}
+		}
+
+		// 回车登录
+		$('#username,#password,#cptValue').on('keyup', function (e) {
+			if (e.keyCode === 13) {
+				loginPassword();
+			}
+		});
+		$('#unSmsToken,#pwSmsToken,#cptSmsToken').on('keyup', function (e) {
+			if (e.keyCode === 13) {
+				loginSmsToken();
+			}
+		});
+
+		// 企业微信扫码登录
+		function initWW() {
+			window.WwLogin({
+				"id": 'qrCode',
+				"appid": config.wechatWork['ww-direct'].appid,
+				"agentid": config.wechatWork['ww-direct'].agentid,
+				"redirect_uri": encodeURIComponent(window.location.protocol + '//' + window.location.host + '/authserver/cas/login-ww.html?client_name=ww-direct'),
+				// "state" : getStateWW(config.wechatWork.redirectUrl),
+				"href": '//' + window.location.host + '/authserver/cas/lib/wwLogin.css'
+			});
+		}
+
+		function getState() {
+			var uri = '/authserver/clientredirect?client_name=mc-qr&javax.faces.partial.ajax=true';
+			if (config.service) {
+				uri = uri + '&service=' + encodeURIComponent(config.service.href);
+			}
+			var state;
+			$.ajax({
+				type: 'get',
+				url: uri,
+				success: function (res) {
+					var parser = new DOMParser();
+					var xmlDoc = parser.parseFromString(res, 'text/xml');
+					var url = xmlDoc.getElementsByTagName('redirect')[0].getAttribute('url');
+					state = parent.getParameterByName('state', url);
+				},
+				async: false
+			});
+			return state;
+		}
+		function initQR() {
+			$("#qrRefresh").hide();
+			$("#codeQR_PIC").show();
+			new mxsocket({
+				debug: false,
+				domain: config.mobileCampus.baseHost,
+				security: config.mobileCampus.security,
+				appid: config.mobileCampus.appid,
+				title: config.mobileCampus.title + '扫码登录',
+				qrcode_id: 'codeQR_PIC',
+				qrcode_width: 200,
+				qrcode_height: 200,
+
+				open: function () { },
+				close: function () { },
+				confirm: function (rs) {
+					var url = '/authserver/login?client_name=mc-qr&code=' + rs.code + '&state=' + getState();
+					window.open(url, '_parent');
+				},
+				reject: function () { },
+				ticket: function (rs) { },
+				error: function (e) { console.log(e) }
+			});
+		}
+		initQR()
+
+		//登录方式切换
+		$('#content-title a').on('click', function () {
+			var index = $(this).index();
+			var length = $('#content-title a').length;
+			localStorage.loginType = index
+			for (var x = 0; x < length; x++) {
+				if (x === index) {
+					$('#content-con div.content-con-box').eq(index).show()
+					$('#content-title a').eq(index).addClass('active')
+				} else {
+					$('#content-con div.content-con-box').eq(x).hide()
+					$('#content-title a').eq(x).removeClass('active')
+				}
+				if (index === 0) initQR();
+			}
+		})
+
+		// 加载背景图
+		$.ajax({
+			url: '/banner.json',
+			success: function (result) {
+				var size = result.length
+				if (size > 0) {
+
+					for (var key in result) {
+						$('#banner>ul').append('<li style="background-image:url(/' + result[key]["filePath"] + ')"></li>')
+						if (Number(key) === 0) {
+							$('#banner>ol').append('<li class="active"></li>')
+						} else {
+							$('#banner>ol').append('<li></li>')
+						}
+					}
+					// var index = Math.floor(Math.random() * size)
+					// $('#banner>ul>li').css('background-image', 'url(/' + result[index]['filePath'] + ')')
+				} else {
+					$('#banner>ul').append('<li style="background-image:url(img/bg.png)"></li>')
+					// $('#banner>ul>li').css('background-image', 'url(img/bg.png)')
+				}
+			},
+			error: function (result) {
+				$('#banner>ul').append('<li style="background-image:url(img/bg.png)"></li>')
+				// $('#banner>ul>li').css('background-image', 'url(img/bg.png)')
+			}
+		})
+		// var result = [
+		//   {
+		//     filePath: 'img/bg.png'
+		//   },
+		//   {
+		//     filePath: 'img/bg2.png'
+		//   }
+		// ]
+		// for (var key in result) {
+		//   $('#banner>ul').append('<li style="background-image:url(' + result[key]["filePath"] + ')"></li>')
+		//   if (Number(key) === 0) {
+		//     $('#banner>ol').append('<li class="active"></li>')
+		//   } else {
+		//     $('#banner>ol').append('<li></li>')
+		//   }
+		// }
+
+		// banner切换
+		var n = 0;
+		var bannerInterval = null;
+		var clickInterval = null;
+		var loop = 5000;
+		$('#timeline').addClass('timeline-interval')
+		$('#banner-nums').html($('#banner ul li').length)
+
+		function changeBanner(x) {
+			$('#banner-active-num').html(n + 1)
+			$('#timeline').removeClass('timeline-interval')
+			setTimeout(function () {
+				$('#timeline').addClass('timeline-interval')
+			}, 10)
+			for (var i = 0; i < $('#banner ul li').length; i++) {
+				if (x === i) {
+					$('#banner ul li').eq(x).fadeIn();
+					$('#banner ol li').eq(x).addClass('active');
+				} else {
+					$('#banner ul li').eq(i).fadeOut();
+					$('#banner ol li').eq(i).removeClass('active');
+				}
+			}
+		}
+
+		function createInterval() {
+			return setInterval(function () {
+				n++;
+				if (n === $('#banner ul li').length) {
+					n = 0;
+				}
+				changeBanner(n);
+			}, loop);
+		}
+
+		bannerInterval = createInterval()
+
+		$('#prev-btn').on('click', function () {
+			$('#play-btn').hide()
+			$('#pause-btn').show()
+			n = n - 1;
+			if (n < 1) {
+				n = $('#banner ul li').length - 1
+			}
+			changeBanner(n)
+			clearInterval(bannerInterval);
+			bannerInterval = createInterval()
+		})
+
+		$('#next-btn').on('click', function () {
+			$('#play-btn').hide()
+			$('#pause-btn').show()
+			n = n + 1;
+			if (n > $('#banner ul li').length - 1) {
+				n = 0
+			}
+			changeBanner(n)
+			clearInterval(bannerInterval);
+			bannerInterval = createInterval()
+		})
+
+		$('#pause-btn').on('click', function () {
+			$('#play-btn').show()
+			$('#pause-btn').hide()
+			$('#timeline').removeClass('timeline-interval')
+			clearInterval(bannerInterval);
+		})
+
+		$('#play-btn').on('click', function () {
+			$('#play-btn').hide()
+			$('#pause-btn').show()
+			changeBanner(n)
+			bannerInterval = createInterval()
+		})
+
+	</script>
+
+
+
+</body></html>

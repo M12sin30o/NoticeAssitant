@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where python *)",
+      "Bash(pip install *)",
+      "Bash(python -m pip install pywebpush cryptography)",
+      "Bash(C:\\\\Users\\\\M12si\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe -m pip install pywebpush cryptography)",
+      "Bash(python build_dashboard.py)",
+      "Bash(npx vite *)",
+      "Bash(npm install *)"
+    ]
+  }
+}

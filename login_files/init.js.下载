@@ -1,0 +1,62 @@
+window.useDefault = false;
+
+window.onload = function () {
+
+    if (window.location.protocol === 'http:') {
+        console.log('当前是 HTTP 请求，正在跳转到 HTTPS...');
+        var httpsUrl = window.location.href.replace('http:', 'https:');
+        window.location.href = httpsUrl;
+    }    
+
+    if (window.useDefault || ie8() || getParameterByName('dev')) {
+        document.getElementById('default').style.display = 'block';
+        var loginIframe = document.getElementById('loginIframe');
+        loginIframe.parentNode.removeChild(loginIframe);
+        return;
+    }
+
+     //if(config.service && config.service.href.indexOf('llm.bupt.edu.cn')!==-1){
+     //   var url = config.pac4j.filter(function(e){return e.name === 'carsi'})[0].href;
+     //   window.open(url, '_self');
+     //   return;
+     //}
+	
+	//var service = config.service && config.service.href;
+	//if (service && service.indexOf('client_name=CasOAuthClient') !== -1) {
+	//    var baseUrl = window.location.origin + window.location.pathname;
+	//    window.open(baseUrl + '?service=' + encodeURIComponent(baseUrl.replace(/\/login$/, "/cas/oauth.html")), '_self');
+	//    return;
+	//}
+
+     if (/MicroMessenger/i.test(navigator.userAgent) && /auth\.bupt\.edu\.cn/i.test(window.location.host) && !getParameterByName('noAutoRedirect') && !config.error) {
+         var url = config.pac4j.filter(function(e){return e.name === 'mc-wx'})[0].href;
+         window.open(url, '_self');
+         return;
+     }
+    
+    // if ((/cpdaily/i.test(navigator.userAgent) || /campusmart/i.test(navigator.userAgent)) && !getParameterByName('noAutoRedirect') && !config.error) {
+    
+     if ((/cpdaily/i.test(navigator.userAgent) || /campusmart/i.test(navigator.userAgent)) && !config.error) {
+	var url = config.pac4j.filter(function(e){return e.name === 'cs'})[0].href;
+	/*if (config.service) {
+            url = url + '?service=' + encodeURIComponent(config.service.href);
+        }*/
+	window.open(url, '_self');
+        return;
+    }
+    
+    if (getParameterByName('test')) {
+        console.log('进入test')
+        document.getElementById('loginIframe').src = '/authserver/cas/cas_bak/login-normal.html';
+        document.getElementById('default').style.display = 'none';
+        return
+    }
+
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|OpenHarmony|Opera Mini/i.test(navigator.userAgent)) {
+        document.getElementById('loginIframe').src = '/authserver/cas/login-mobile.html';
+        document.getElementById('default').style.display = 'none';
+    } else {
+        document.getElementById('loginIframe').src = '/authserver/cas/login-normal.html';
+        document.getElementById('default').style.display = 'none';
+    }
+};
